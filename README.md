@@ -43,7 +43,7 @@ The installer never overwrites your files. It lists what it added and what it sk
 |---|---|---|
 | Claude Code | `claude` in the folder, or open the folder in the desktop app | Accept the **trust this folder** prompt the first time, or the guardrail hook and permissions stay off. Skills load from `.claude/skills` (a link to `.agents/skills`). |
 | Grok CLI | `grok` in the folder | Accept **trust this folder**, or skills and the guardrail hook stay off. |
-| Antigravity | open the folder, or `agy` in it | Skills load from `.agents/skills`, the hook from `.agents/hooks.json`. |
+| Antigravity | open the folder, or `agy` in it | Skills load from `.agents/skills`, the hook from `.agents/hooks.json`. It asks before the first file write; approve it (or allow writes in its settings) so skills can save notes. |
 
 If a slash command doesn't appear, say it in words: "run the meeting skill".
 
