@@ -1,6 +1,6 @@
 # Sample meeting transcript
 
-> Used by `/guide` module 1 to teach `/meeting`. Overwrite or delete once you have a real meeting to process.
+> Practice input for `/meeting`. Overwrite or delete once you have a real meeting to process.
 
 ---
 

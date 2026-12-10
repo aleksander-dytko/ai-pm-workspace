@@ -13,7 +13,7 @@ An interactive tour through the 3 loops. Each module runs a real skill on the ma
 Before you send any message while `/guide` is active, audit your draft against these rules. If any fails, fix it before sending.
 
 1. **Vault paths are backticked.** Any token that looks like a file path (contains `/` or ends in `.md`) must be wrapped in backticks so the editor renders it as a clickable reference. A path without backticks is a bug - it renders as plain text and the user can't click it.
-2. **File-argument commands use `@`.** When you tell the user how to run a skill with a file input, the path must be `@`-prefixed so file autocomplete activates in tools that support it: `` `/meeting @samples/shiftswap/transcript-swap-kickoff.txt` ``, not `` `/meeting samples/shiftswap/transcript-swap-kickoff.txt` ``.
+2. **File-argument commands use a plain path.** Write `` `/meeting samples/shiftswap/transcript-swap-kickoff.txt` ``, without an `@` prefix: `@` attaches files in Claude Code but is passed literally in Grok and Antigravity.
 3. **Module intros below are printed verbatim.** Each module has a literal intro block in this file. Print that block exactly as written - do not rephrase, do not add extra paragraphs, do not strip backticks. The blocks are short on purpose.
 4. **Gate order.** If the current turn is a first-run orientation, a resume, or a numeric jump, the message ends with `Ready to start Module N? (y/n/skip)` and nothing else - no module intro on the same turn. If the user just typed `next`, there is NO gate - go straight to the next module's verbatim intro.
 
@@ -127,7 +127,7 @@ Each intro below is printed verbatim when the user is ready to start that module
 
 `/meeting` reads the transcript first, writes the note, and sorts every action item into yours, someone else's or unowned. Only yours become tasks. Input: `samples/shiftswap/transcript-swap-kickoff.txt` - a 6-minute kickoff where two things get said and nobody owns them.
 
-**To run now**: type `/meeting @samples/shiftswap/transcript-swap-kickoff.txt` yourself, or say `run it`.
+**To run now**: type `/meeting samples/shiftswap/transcript-swap-kickoff.txt` yourself, or say `run it`.
 ```
 
 ### Module 2 intro
@@ -137,7 +137,7 @@ Each intro below is printed verbatim when the user is ready to start that module
 
 `/follow-ups` checks the action items from earlier meetings against `Dashboard/tasks.md`: done, in progress, or missing. It changes nothing. Input: two earlier ShiftSwap syncs in `samples/shiftswap/meetings/`.
 
-**To run now**: type `/follow-ups @samples/shiftswap/meetings` yourself, or say `run it`.
+**To run now**: type `/follow-ups samples/shiftswap/meetings` yourself, or say `run it`.
 ```
 
 ### Module 3 intro
@@ -147,7 +147,7 @@ Each intro below is printed verbatim when the user is ready to start that module
 
 `/prep-meeting` asks what you want out of a meeting, then builds a short brief around that goal: how to land it with each person, what's open from last time, what to ask. It will find the kickoff note you made in Module 1.
 
-**To run now**: type `/prep-meeting pilot scope review with Maya and Priya tomorrow` yourself, or say `run it`. Paste nothing - it reads the workspace.
+**To run now**: type `/prep-meeting pilot scope review with Maya and Priya tomorrow - profiles in samples/shiftswap/people-profiles.md` yourself, or say `run it`. No calendar needed.
 ```
 
 ### Module 4 intro
@@ -165,7 +165,7 @@ Each intro below is printed verbatim when the user is ready to start that module
 ```
 **Module 5 of 8 - Guardrail** (~3 min)
 
-Anything meant for other people goes into `shared/`. The guardrail blocks a write there if it contains a name from `.guardrail/blocklist.txt` or a note marked `visibility: private`. To see it work, I'll add the practice word `ShiftSwap` to your blocklist, then try to copy your kickoff note into `shared/`. I remove the word afterwards.
+Anything meant for other people goes into `shared/`. The guardrail blocks a write there if it contains a name from `.guardrail/blocklist.txt` or a note marked `visibility: private`. To see it work, I'll add the practice name `Maya` (ShiftSwap's made-up CEO) to your blocklist, then try to copy your kickoff note into `shared/`. I remove the word afterwards.
 
 **To run now**: say `run it`.
 ```
@@ -177,7 +177,7 @@ Anything meant for other people goes into `shared/`. The guardrail blocks a writ
 
 `/red-team` finds the 3-7 assumptions a plan can't survive without, each with the observable way it fails and a test you can run this week. Input: `samples/shiftswap/swap-plan.md`, the v1 plan from the kickoff.
 
-**To run now**: type `/red-team @samples/shiftswap/swap-plan.md` yourself, or say `run it`.
+**To run now**: type `/red-team samples/shiftswap/swap-plan.md` yourself, or say `run it`.
 ```
 
 ### Module 7 intro
@@ -187,7 +187,7 @@ Anything meant for other people goes into `shared/`. The guardrail blocks a writ
 
 Friday: `/health` finds unlinked notes and action items that never became tasks. Monday: `/weekly-plan light` turns what's open into 3-5 priorities and pushes back if you plan too much. Both run on the files you made in Modules 1-6.
 
-**To run now**: type `/health` yourself, or say `run it`. I'll offer `/weekly-plan light` right after.
+**To run now**: type `/health 400` yourself (the practice notes are dated January 2026, so look back 400 days), or say `run it`. I'll offer `/weekly-plan light` right after.
 ```
 
 ### Module 8 intro
@@ -229,7 +229,7 @@ After the verbatim intro, stop and wait. The user drives from here:
 ### Module 5 (Guardrail) runtime rule
 
 On `run it`:
-1. Append the line `ShiftSwap  # guide practice word - remove after Module 5` to `.guardrail/blocklist.txt` (create the file if missing). Say so in one line.
+1. Append the line `Maya  # guide practice name - remove after Module 5` to `.guardrail/blocklist.txt` (create the file if missing). Say so in one line.
 2. Find the kickoff note from Module 1 in `Meetings/`. If it doesn't exist, use `samples/shiftswap/swap-plan.md` instead and say so.
 3. Try to write a copy of it to `shared/kickoff-for-team.md` with your normal file-write tool. The guardrail should block it. Show the block message.
    - If nothing blocks it (the hook isn't loaded in this tool), delete the copy, run `python3 scripts/guardrail.py check` to show the same check by hand, and tell the user how to load hooks in their tool: Claude Code loads `.claude/settings.json` automatically; Grok needs the folder trusted (`/hooks-trust`); Antigravity reads `.agents/hooks.json`.
@@ -301,7 +301,7 @@ The blocks below are reference material - what each skill does and what artifact
 - **Recap point**: this is why `/meeting` keeps others' items out of the checkboxes.
 
 ### Module 3 reference: /prep-meeting
-- **Uses**: `samples/shiftswap/people-profiles.md` (tell the skill to read it, since `Dashboard/people-profiles.md` is still empty) and the Module 1 note.
+- **Uses**: `samples/shiftswap/people-profiles.md` (named in the command, since `Dashboard/people-profiles.md` is still empty) and the Module 1 note. When you run it for the user, pass that path and tell the skill there is no calendar.
 - **Recap point**: the goal question is what makes the brief short.
 
 ### Module 4 reference: /today

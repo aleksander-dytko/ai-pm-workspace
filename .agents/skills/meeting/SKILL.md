@@ -79,7 +79,7 @@ Already tracked or done (skipped):
 Reply: "ok" to add 1-2, a list like "1,3" to pick, or "3 mine" to claim an unowned item.
 ```
 
-Priorities: P2 critical, P3 normal, P4 low. No deadline in the meeting means no due date.
+Priorities: P2 if it blocks someone or has a deadline this week, P3 for normal work, P4 for nice-to-have. Default P3. No deadline in the meeting means no due date. Resolve relative dates ("next Wednesday") from the meeting date, and if a due date is already in the past, say so in the proposal.
 
 ## Step 6: Apply
 

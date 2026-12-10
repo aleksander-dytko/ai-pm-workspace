@@ -1,4 +1,6 @@
-# Plan: shift swap v1 (request and approve)
+# ShiftSwap plan: shift swap v1 (request and approve)
+
+Owner: Alex. Reviewed with Maya, Tomasz and Priya.
 
 **Goal**: cut swap-related support tickets by half within 6 weeks of launch.
 

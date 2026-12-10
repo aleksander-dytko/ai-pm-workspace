@@ -39,7 +39,7 @@ Skip any field the user already provided in `$ARGUMENTS`.
 
 ### 3. Check if GitHub MCP is available
 
-Look at the deferred tools list (or the `MCP Servers Available` section in `AGENTS.md`). If any `mcp__github__*` tools are present, GitHub MCP is available.
+Check your available tools (and the Integrations section in `AGENTS.md`). If a GitHub tool that can create issues is available, use it.
 
 ### 4a. If GitHub MCP is available: open the issue directly
 

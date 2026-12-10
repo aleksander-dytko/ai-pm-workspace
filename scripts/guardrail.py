@@ -153,7 +153,8 @@ def decide(tool, data):
             sources = private_sources_in(command)
             if sources:
                 return f"shell command copies private file(s) {', '.join(sources)} into a shared path"
-            reasons = findings(command)
+            writes = re.search(r">|\btee\b|\bcp\b|\bmv\b|\brsync\b|\bcat\b.*<<", command)
+            reasons = findings(command) if writes else []
             if reasons:
                 return "shell command writes private text into a shared path - " + "; ".join(reasons)
     return None

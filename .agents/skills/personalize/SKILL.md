@@ -14,8 +14,8 @@ You help the user customize the AI PM Workspace template to their specific role,
 ## Mode selection
 
 Check `$ARGUMENTS`:
-- `quick` (or no argument): quick start
-- `deep`: deep personalization
+- `quick` or `--quick` (or no argument): quick start
+- `deep` or `--deep`: deep personalization
 
 If the user invokes without arguments on a repo that already has filled identity (i.e., `AGENTS.md` no longer contains `[YOUR NAME]`), ask once: "You already ran quick personalize. Run deep personalization now?"
 
@@ -67,7 +67,7 @@ Update `AGENTS.md`:
 - Communication tone guidance -> keep only audience types selected in Phase 1 question 2
 - Language section -> update if "Mixed" was selected
 
-Add a note in the `AGENTS.md` skill dispatch area that `/personalize --deep` is available for richer setup.
+Add a note in the `AGENTS.md` skill dispatch area that `/personalize deep` is available for richer setup.
 
 Initialize `Dashboard/Weekly P-Tasks.md` with the current week header (if empty).
 
@@ -75,7 +75,7 @@ Create the guardrail blocklist: write `.guardrail/blocklist.txt` (gitignored) wi
 
 ### Phase 4: Summary
 
-Structure the summary so `/guide` is the headline recommendation (with a short explanation), direct skills come next as alternatives, and `/personalize --deep` is mentioned last as an optional richer setup.
+Structure the summary so `/guide` is the headline recommendation (with a short explanation), direct skills come next as alternatives, and `/personalize deep` is mentioned last as an optional richer setup.
 
 ```
 Workspace personalized (quick).
@@ -105,7 +105,7 @@ Or jump straight into a loop:
 
 For a richer setup (MCP detection, initiatives, people profiles):
 
-  /personalize --deep
+  /personalize deep
 ```
 
 ---
@@ -129,8 +129,9 @@ Tell me more:
 
 Check which MCP servers are available in the current AI tool by reading its tool list:
 
-- **GitHub MCP** (`mcp__github__*` tools present) -> note as available
-- **Any documentation MCP** (`mcp__*-docs__*` tools) -> note as available
+- **GitHub** (tools that read issues or PRs) -> note as available
+- **Documentation search** tools -> note as available
+- **Calendar** and **meeting recorder** tools (used by `/today`, `/prep-meeting`, `/meeting`) -> note if present
 - **Notion / Linear / Jira** -> note if present
 - Any other MCPs -> list them
 
@@ -219,6 +220,8 @@ Communication preferences and working styles of key stakeholders.
 
 ### Phase 5: Apply all + summary
 
+Create or extend `.guardrail/blocklist.txt` as in quick mode, adding the people and initiative names gathered in Phases 3-4 (ask once before adding colleague names).
+
 Update `AGENTS.md` with:
 - Full identity fields
 - Company description and target users
@@ -250,7 +253,7 @@ Or jump straight into a skill:
 4. /create-epic                 draft an epic from an idea
 5. /opportunity-solution-tree   structure discovery with an OST
 
-Run /personalize --deep again anytime to refresh or add more context.
+Run /personalize deep again anytime to refresh or add more context.
 ```
 
 ---

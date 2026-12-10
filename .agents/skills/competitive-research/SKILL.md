@@ -44,7 +44,7 @@ Confirm the list with the user before proceeding.
 For each product, for each research question, gather observations. Use available tools:
 
 - **WebFetch / WebSearch** for public product docs, blog posts, marketing pages, changelog posts, and product-hunt-style coverage.
-- **Any documentation MCP** your environment has configured (check the `MCP Servers Available` section of `AGENTS.md`).
+- **Any documentation MCP** your environment has configured (check the Integrations section of `AGENTS.md`).
 - **Internal research notes** in `Loose Notes/Work/` that mention the competitor by name.
 
 **Rules for observations**:

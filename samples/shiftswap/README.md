@@ -17,7 +17,9 @@ The idea on the table: a **self-serve shift swap**. Staff post a shift, a collea
 
 | File | Used by |
 |---|---|
-| `transcript-swap-kickoff.txt` | `/meeting` - a timestamped transcript with one item nobody owns |
+| `transcript-swap-kickoff.txt` | `/meeting` - a timestamped transcript with two items nobody owns |
 | `meetings/` | `/follow-ups` - two processed notes from earlier weeks |
-| `people-profiles.md` | `/prep-meeting` - profiles of the three colleagues |
+| `people-profiles.md` | `/prep-meeting` - profiles of the three colleagues (pass this path, since your own `Dashboard/people-profiles.md` starts empty) |
 | `swap-plan.md` | `/red-team` - a one-page plan to attack |
+
+The dates are in January 2026. When `/meeting` proposes due dates that are already past, keep them or drop them - it's practice.

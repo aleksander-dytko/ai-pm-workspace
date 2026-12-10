@@ -23,7 +23,7 @@ Read `research/personas/` to see what personas exist.
 
 **If multiple could match or none exists**: ask the user which persona to use in one question, offering personas from `research/personas/` plus an "Other - I'll describe it" option.
 
-**If no personas exist yet**: prompt the user to run `/personalize --deep` or describe the persona in a short paragraph. Build the journey with an inline persona description at the top.
+**If no personas exist yet**: prompt the user to run `/personalize deep` or describe the persona in a short paragraph. Build the journey with an inline persona description at the top.
 
 ### 2. Define the task and its boundaries
 

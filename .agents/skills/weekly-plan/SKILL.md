@@ -216,7 +216,7 @@ After approval:
 **Dashboard/Weekly P-Tasks.md** - insert new week at the top:
 
 ```markdown
-# Week of DD Month YYYY
+# [[DD-MM-YYYY]]
 
 P1: [Task] - [[related note or project]]
 P2: [Task]
@@ -231,7 +231,7 @@ P4: [Task]
 **Dashboard/tasks.md** - append subtasks and standalone tasks to the "This week" section:
 
 ```
-- [ ] Subtask - source: [[Week of DD Month YYYY]] (P1 parent) - due: YYYY-MM-DD - priority: P2
+- [ ] Subtask - source: [[Weekly P-Tasks]] (P1 parent) - due: YYYY-MM-DD - priority: P2
 - [ ] Standalone task - source: [[meeting or decision note]] - due: YYYY-MM-DD - priority: P3
 ```
 

@@ -50,7 +50,8 @@ def main():
     # 1. Unlinked notes: recent notes no journal links to.
     for d in NOTE_DIRS:
         for f in (ROOT / d).rglob("*.md") if (ROOT / d).is_dir() else []:
-            if f.name.startswith(".") or file_date(f) < since:
+            # Only dated notes (YYYY-MM-DD - Title.md) count; templates and personas don't.
+            if f.name.startswith(".") or not DATE_IN_NAME.match(f.name) or file_date(f) < since:
                 continue
             if f"[[{f.stem}" not in journal_text:
                 findings.append(("HIGH", "unlinked-note", str(f.relative_to(ROOT))))

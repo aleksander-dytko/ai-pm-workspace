@@ -1,6 +1,6 @@
 # Sample update context
 
-> Used by `/guide` module 4 to teach `/communicate`. Overwrite or delete once you have a real update to draft.
+> Practice input for `/communicate`. Overwrite or delete once you have a real update to draft.
 
 ---
 

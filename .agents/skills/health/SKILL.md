@@ -1,7 +1,7 @@
 ---
 name: health
 description: Week loop. Read-only audit of the workspace - unlinked notes, missing journals, your meeting action items that never became tasks, priority drift, stale initiatives - as one numbered report you can fix by replying "fix 1,2". Use on Friday or for "check my workspace". Not for planning (use /weekly-plan).
-argument-hint: "[quick]"
+argument-hint: "[quick | days]"
 ---
 
 # Health
@@ -14,7 +14,7 @@ A workspace only works as memory if notes are linked and promises are tracked. T
   If Python isn't available, do the same checks by reading the files (say so in one line).
 - Read `Dashboard/tasks.md` and `Dashboard/Weekly P-Tasks.md`.
 
-`quick` skips check 5 and runs only on the last 7 days (`--days 7`).
+`quick` skips check 5 and runs only on the last 7 days (`--days 7`). A number sets the window in days (`/health 400` passes `--days 400`).
 
 ## Step 2: Turn script output into findings
 

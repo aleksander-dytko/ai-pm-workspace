@@ -11,7 +11,7 @@ Before you start, make sure you have:
 - [ ] A GitHub account.
 - [ ] (Optional) [Obsidian](https://obsidian.md/) if you want the vault to render as a proper knowledge base.
 
-You do **not** need to know Git or have any terminal experience to get started - Path 1 below is fully UI-based once your AI tool is installed.
+You do **not** need to know Git or have any terminal experience to get started - The "no terminal" option in Step 3 is fully UI-based once your AI tool is installed.
 
 ## Step 1: Install your AI tool
 
@@ -76,7 +76,7 @@ You need **one** of the following:
 
 1. Download [GitHub Desktop](https://desktop.github.com/).
 2. Open it and sign in with your GitHub account.
-3. Done - use this for Path 1 in the README.
+3. Done - use this for the "no terminal" option in Step 3.
 
 Ref for non-developers: Hannah Stulberg's [Tool School: GitHub 101](https://hannahstulberg.substack.com/p/tool-school-github-101) is an excellent primer if you've never used GitHub before. Covers how repos work, why branches exist, and the typical get-stuck moments.
 
@@ -108,7 +108,7 @@ You should see "Logged in to github.com as [your username]".
 
 ## Step 3: Clone the template
 
-See the [README](../README.md#clone-the-template-three-paths) for the three cloning paths.
+See [Get started in 10 minutes](../README.md#get-started-in-10-minutes) in the README: a new workspace from the template (with or without a terminal), or `scripts/install.sh` into a folder you already have.
 
 ## Step 4: Run `/personalize`
 
@@ -118,15 +118,11 @@ See the [README](../README.md#clone-the-template-three-paths) for the three clon
 
 The skill updates `AGENTS.md` with your identity and writes your guardrail blocklist. You're now ready to use the other skills.
 
-## Step 5: Try your first skill
+## Step 5: Run `/guide`
 
-Start simple. Write a few lines of raw notes from a recent meeting into a new file in `Meetings/` (e.g., `Meetings/2026-04-20 - Customer sync.md`), then run:
+Type `/guide`. Eight short modules walk you through the loops on ShiftSwap, the practice company in `samples/shiftswap/`.
 
-```
-/meeting
-```
-
-Claude will ask which file to process, then produce a structured meeting note with decisions, action items, and a ready-to-add list of tasks for `Dashboard/tasks.md`.
+Prefer real work right away? Paste a transcript or a few lines of notes from your last meeting after `/meeting`. It writes the note, sorts the action items by owner and asks before adding anything to `Dashboard/tasks.md`.
 
 ## Configure MCP servers (optional)
 
@@ -138,11 +134,11 @@ MCP (Model Context Protocol) servers let your AI tool connect to external tools.
 claude mcp add github --transport streamable-http --url https://api.githubcopilot.com/mcp
 ```
 
-Requires a GitHub Copilot subscription for the official MCP endpoint. Alternative: use `gh` CLI commands via Claude Code's Bash tool.
+Requires a GitHub Copilot subscription for the official MCP endpoint. Alternative: let your AI tool run `gh` CLI commands.
 
 ### Other MCPs
 
-Any MCP-compatible tool can be added:
+The commands in this section are for Claude Code. Grok CLI and Antigravity add MCP servers in their own settings; see their docs ([Grok](https://docs.x.ai/build/overview), [Antigravity](https://antigravity.google/docs/cli/install)). Any MCP-compatible tool can be added:
 
 ```bash
 claude mcp add [name] --transport streamable-http --url [url]
@@ -152,7 +148,7 @@ Browse available MCPs at [mcp.so](https://mcp.so) or the [official MCP servers d
 
 Common additions: Notion, Linear, Jira, Confluence, company-specific docs APIs.
 
-Run `/personalize --deep` to detect connected MCPs and wire them into `AGENTS.md`.
+Run `/personalize deep` to detect connected MCPs and wire them into `AGENTS.md`.
 
 ## Troubleshooting
 
@@ -166,7 +162,7 @@ Run `gh auth login` and follow the browser flow. If you've just installed `gh`, 
 
 ### "GitHub Desktop can't clone my repo"
 
-Check that you've accepted the invite to your own repo (GitHub sometimes pops this). Sign out and back in to GitHub Desktop. If still stuck, try Path 2 (ask Claude to clone it).
+Check that you've accepted the invite to your own repo (GitHub sometimes pops this). Sign out and back in to GitHub Desktop. If still stuck, use the terminal option in the README instead.
 
 ### "MCP server not responding"
 

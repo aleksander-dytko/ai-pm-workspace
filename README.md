@@ -49,7 +49,7 @@ If a slash command doesn't appear, say it in words: "run the meeting skill".
 
 ### 3. Run `/personalize` (3 minutes)
 
-Three questions about your role, company and focus. It fills `AGENTS.md` and writes your guardrail blocklist (`.guardrail/blocklist.txt`, never committed).
+Three quick choices (role, who you write to, language) and one line about you: name, company, focus. It fills `AGENTS.md` and writes your guardrail blocklist (`.guardrail/blocklist.txt`, never committed).
 
 ### 4. Run `/guide` (8 short modules)
 

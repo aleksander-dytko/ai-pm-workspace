@@ -1,4 +1,4 @@
-Meeting: Shift swap kickoff
+Meeting: ShiftSwap - shift swap kickoff
 Date: 2026-01-20
 Attendees: Maya, Tomasz, Priya, Alex (PM - you)
 Source: recording transcript (speaker labels from the recorder)
@@ -16,7 +16,7 @@ Source: recording transcript (speaker labels from the recorder)
 [00:03:30] Alex: That's an assumption worth checking. If managers approve anyway, version one is a request-and-approve flow, which is much smaller.
 [00:04:02] Maya: Fine. Decision: version one is request and approve, no qualification check. We revisit auto-approve after the pilot.
 [00:04:20] Alex: I'll write the one-page scope for request-and-approve and send it round by Friday.
-[00:04:35] Tomasz: I'll do a spike on the overtime calculation, I need to know if our hours data is even reliable. Give me until next Wednesday.
+[00:04:35] Tomasz: I'll do a spike on the overtime calculation, I need to know if our hours data is even reliable. Give me until Wednesday the 28th.
 [00:05:10] Priya: I can pull the ticket export so we have real examples. I'll share it tomorrow.
 [00:05:30] Maya: We also need five clinics for the pilot.
 [00:05:36] Priya: I know a few managers who'd say yes.

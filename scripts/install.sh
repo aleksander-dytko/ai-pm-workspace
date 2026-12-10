@@ -56,6 +56,7 @@ fi
 for f in Dashboard/tasks.md "Dashboard/Weekly P-Tasks.md" Dashboard/people-profiles.md; do do_cp "$f"; done
 for f in "$KIT"/templates/*.md; do do_cp "templates/$(basename "$f")"; done
 for f in "$KIT"/docs/*.md; do do_cp "docs/$(basename "$f")"; done
+for f in "$KIT"/research/personas/*.md; do do_cp "research/personas/$(basename "$f")"; done
 [[ $SAMPLES -eq 1 ]] && do_cp samples
 if [[ $DRY -eq 0 ]]; then
   for d in Meetings journals "Loose Notes/Work" Initiatives epics research/personas research/journeys; do mkdir -p "$TARGET/$d"; done

@@ -1,6 +1,6 @@
 # Sample capstone meeting
 
-> Used by `/guide` module 7 (Capstone). Overwrite or delete once you have a real workflow to chain.
+> Practice input for chaining /meeting, /decision and /communicate. Overwrite or delete once you have a real workflow to chain.
 
 This is a richer meeting than `sample-meeting-transcript.md`. The capstone walks through: `/meeting` -> `/decision` (on one of the contentious items) -> `/communicate` (to share the decision) all in sequence.
 
