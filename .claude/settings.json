@@ -26,7 +26,6 @@
       "Bash(ls *)",
       "Bash(mkdir *)",
       "Bash(mv *)",
-      "mcp__*",
       "ListMcpResourcesTool",
       "ReadMcpResourceTool",
       "Bash(python3 scripts/guardrail.py *)"

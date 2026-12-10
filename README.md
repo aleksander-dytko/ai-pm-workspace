@@ -41,7 +41,7 @@ The installer never overwrites your files. It lists what it added and what it sk
 
 | Tool | Start it | Note |
 |---|---|---|
-| Claude Code | `claude` in the folder, or open the folder in the desktop app | Skills load from `.claude/skills` (a link to `.agents/skills`). |
+| Claude Code | `claude` in the folder, or open the folder in the desktop app | Accept the **trust this folder** prompt the first time, or the guardrail hook and permissions stay off. Skills load from `.claude/skills` (a link to `.agents/skills`). |
 | Grok CLI | `grok` in the folder | Accept **trust this folder**, or skills and the guardrail hook stay off. |
 | Antigravity | open the folder, or `agy` in it | Skills load from `.agents/skills`, the hook from `.agents/hooks.json`. |
 

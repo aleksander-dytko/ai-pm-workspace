@@ -3,8 +3,10 @@
     "enabled": true,
     "PreToolUse": [
       {
-        "matcher": ".*",
-        "command": "python3 ../scripts/guardrail.py hook-agy"
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python3 ../scripts/guardrail.py hook-agy", "timeout": 10 }
+        ]
       }
     ]
   }

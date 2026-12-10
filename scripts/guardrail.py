@@ -165,7 +165,7 @@ def run_hook(fmt="claude"):
         event = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         if fmt == "agy":
-            print(json.dumps({"decision": "allow"}))
+            print("{}")
         sys.exit(0)
     if fmt == "agy":
         call = event.get("toolCall", {}) or {}
@@ -175,7 +175,8 @@ def run_hook(fmt="claude"):
     os.chdir(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ROOT)
     message = decide(tool, data)
     if fmt == "agy":
-        out = {"decision": "deny", "reason": "GUARDRAIL BLOCKED: " + message} if message else {"decision": "allow"}
+        # An empty object keeps Antigravity's normal permission prompts; "allow" would skip them.
+        out = {"decision": "deny", "reason": "GUARDRAIL BLOCKED: " + message} if message else {}
         print(json.dumps(out))
         sys.exit(0)
     if message:
