@@ -163,7 +163,7 @@ A skill is a folder in `.agents/skills/<name>/` with a `SKILL.md`: frontmatter (
 3. Run `scripts/install.sh` from a fresh clone of this repo into your workspace. It adds the new skills, scripts, hooks and `.guardrail/` and skips everything you already have.
 4. If you kept your own `.claude/settings.json`, add the `PreToolUse` guardrail hook from this repo's copy.
 
-The v2 layout is on the `v2` tag.
+The last v2 version stays browsable at [commit 410ca83](https://github.com/aleksander-dytko/ai-pm-workspace/tree/410ca83996a3c2cd3251caf9a36e276d2f165912).
 
 On Windows, Git may check out `.claude/skills` as a plain file instead of a link. Delete it and copy `.agents/skills` to `.claude/skills`, or run `scripts/install.sh` from Git Bash, which copies when it can't link.
 

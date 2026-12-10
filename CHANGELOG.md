@@ -7,7 +7,7 @@ The workspace now runs on three loops and works in Claude Code, Grok CLI and Ant
 **Breaking changes**
 - `CLAUDE.md` is now `AGENTS.md`, the standard all three tools read.
 - Skills moved to `.agents/skills/`. `.claude/skills` is a link to it, so Claude Code still finds them. Skill state moved from `.claude/memory/` to `.agents/memory/`.
-- Migration steps are in the README. The v2 layout is on the `v2` tag.
+- Migration steps are in the README. The last v2 version is commit 410ca83.
 
 **New skills**
 - `/prep-meeting` - asks what you want out of a meeting and builds a short brief around that goal. Read-only.
