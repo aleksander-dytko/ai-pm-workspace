@@ -149,14 +149,16 @@ def decide(tool, data):
                 return f"{tool} to shared path {target} - " + "; ".join(reasons)
     for command in commands:
         rel = [str(s) for s in shared_paths()] + [os.path.relpath(s, Path.cwd()) for s in shared_paths()]
-        if any(r in command for r in rel):
-            sources = private_sources_in(command)
-            if sources:
-                return f"shell command copies private file(s) {', '.join(sources)} into a shared path"
-            writes = re.search(r">|\btee\b|\bcp\b|\bmv\b|\brsync\b|\bcat\b.*<<", command)
-            reasons = findings(command) if writes else []
-            if reasons:
-                return "shell command writes private text into a shared path - " + "; ".join(reasons)
+        # Only commands that write can leak; read-only ones (cat, ls, grep) are never blocked.
+        writes = re.search(r">|\btee\b|\bcp\b|\bmv\b|\brsync\b|\bcat\b.*<<", command)
+        if not (writes and any(r in command for r in rel)):
+            continue
+        sources = private_sources_in(command)
+        if sources:
+            return f"shell command copies private file(s) {', '.join(sources)} into a shared path"
+        reasons = findings(command)
+        if reasons:
+            return "shell command writes private text into a shared path - " + "; ".join(reasons)
     return None
 
 
