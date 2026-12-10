@@ -1,6 +1,6 @@
 # Sample epic idea
 
-> Used by `/guide` module 5 to teach `/create-epic`. Overwrite or delete once you have a real epic to draft.
+> Practice input for `/create-epic`. Overwrite or delete once you have a real epic to draft.
 
 ---
 

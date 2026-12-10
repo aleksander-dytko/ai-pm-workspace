@@ -1,6 +1,6 @@
 # Sample decision context
 
-> Used by `/guide` module 3 to teach `/decision`. Overwrite or delete once you have a real decision to document.
+> Practice input for `/decision`. Overwrite or delete once you have a real decision to document.
 
 ---
 

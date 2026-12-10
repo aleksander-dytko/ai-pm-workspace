@@ -1,0 +1,7 @@
+# Copy this file to .guardrail/blocklist.txt and put one term per line.
+# Your company, its products, customers, partners and colleagues.
+# blocklist.txt is gitignored, so the list itself never leaks.
+# Matching is case-insensitive and finds the term anywhere in the text.
+Example Corp
+Example Product
+Jane Example

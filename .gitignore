@@ -21,3 +21,6 @@ node_modules/
 # Backup files
 *.bak
 *.tmp
+
+# Guardrail: your private terms never leave this machine
+.guardrail/blocklist.txt

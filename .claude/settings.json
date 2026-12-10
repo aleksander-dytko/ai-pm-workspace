@@ -6,18 +6,9 @@
       "Write",
       "Glob",
       "Grep",
-      "Write(.claude/memory/**)",
-      "Write(**/.claude/memory/**)",
-      "Write(.claude/memory/guide-progress.md)",
-      "Write(**/.claude/memory/guide-progress.md)",
-      "Write(guide-progress.md)",
-      "Edit(.claude/memory/**)",
-      "Edit(**/.claude/memory/**)",
-      "Edit(.claude/memory/guide-progress.md)",
-      "Edit(**/.claude/memory/guide-progress.md)",
-      "Edit(guide-progress.md)",
-      "Read(.claude/memory/**)",
-      "Read(**/.claude/memory/**)",
+      "Write(.agents/memory/**)",
+      "Edit(.agents/memory/**)",
+      "Write(shared/**)",
       "Write(Meetings/**)",
       "Write(Loose Notes/**)",
       "Write(Initiatives/**)",
@@ -35,15 +26,24 @@
       "Bash(ls *)",
       "Bash(mkdir *)",
       "Bash(mv *)",
-      "mcp__*",
       "ListMcpResourcesTool",
-      "ReadMcpResourceTool"
+      "ReadMcpResourceTool",
+      "Bash(python3 scripts/guardrail.py *)"
     ],
-    "deny": [
-
-    ]
+    "deny": []
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/guardrail.py\" hook"
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Write",

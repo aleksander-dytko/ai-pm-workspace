@@ -1,6 +1,6 @@
 # Sample competitor-research prompt
 
-> Used by `/guide` module 6 to teach `/competitive-research`. Overwrite or delete once you have a real research topic.
+> Practice input for `/competitive-research`. Overwrite or delete once you have a real research topic.
 
 ---
 

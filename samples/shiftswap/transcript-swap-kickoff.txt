@@ -1,0 +1,26 @@
+Meeting: ShiftSwap - shift swap kickoff
+Date: 2026-01-20
+Attendees: Maya, Tomasz, Priya, Alex (PM - you)
+Source: recording transcript (speaker labels from the recorder)
+
+[00:00:12] Maya: Okay, let's start. I want shift swap in clinics' hands by the end of March. That's the goal.
+[00:00:31] Alex: Before we commit to a date, I'd like to know which problem we're solving first. Priya, what are you seeing?
+[00:00:44] Priya: Swaps are the number two topic in support after billing. About 120 tickets last month. Most are managers saying the schedule is wrong because two nurses swapped by text and nobody told them.
+[00:01:20] Maya: So it's a real problem. Good.
+[00:01:26] Tomasz: It's real, but the rules are the hard part. A swap is only valid if the person taking the shift has the right qualification and doesn't go over their weekly hours. We don't store qualifications today.
+[00:02:05] Alex: How long to add qualifications to the staff profile?
+[00:02:11] Tomasz: Two to three weeks on its own, before any swap screen.
+[00:02:40] Maya: Can we ship swaps without the qualification check and add it later?
+[00:02:48] Tomasz: We can, but then a manager still has to approve every swap, or someone unqualified ends up on a shift.
+[00:03:15] Priya: Honestly, from the tickets, managers want to approve. They don't trust staff to get it right.
+[00:03:30] Alex: That's an assumption worth checking. If managers approve anyway, version one is a request-and-approve flow, which is much smaller.
+[00:04:02] Maya: Fine. Decision: version one is request and approve, no qualification check. We revisit auto-approve after the pilot.
+[00:04:20] Alex: I'll write the one-page scope for request-and-approve and send it round by Friday.
+[00:04:35] Tomasz: I'll do a spike on the overtime calculation, I need to know if our hours data is even reliable. Give me until Wednesday the 28th.
+[00:05:10] Priya: I can pull the ticket export so we have real examples. I'll share it tomorrow.
+[00:05:30] Maya: We also need five clinics for the pilot.
+[00:05:36] Priya: I know a few managers who'd say yes.
+[00:05:41] Maya: Good, so someone needs to line those up.
+[00:05:45] Alex: And the mobile notification copy - someone should check whether we need the legal wording for staff consent.
+[00:06:02] Maya: Yeah, someone should look at that. Okay, I have to jump. Thanks all.
+[00:06:08] (recording ends)
