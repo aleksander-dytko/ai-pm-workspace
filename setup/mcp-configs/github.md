@@ -24,7 +24,7 @@ With GitHub MCP, Claude Code can:
 
 ## Configuration
 
-Update the GitHub MCP section in `CLAUDE.md` with your key repositories:
+Update the GitHub MCP section in `AGENTS.md` with your key repositories:
 - Repository names and what they contain
 - Key operations you use frequently
 

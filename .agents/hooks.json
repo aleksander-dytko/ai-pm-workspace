@@ -1,0 +1,11 @@
+{
+  "guardrail": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "command": "python3 ../scripts/guardrail.py hook-agy"
+      }
+    ]
+  }
+}

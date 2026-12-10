@@ -1,0 +1,5 @@
+# Places other people can read. The guardrail blocks private content from landing here.
+# One path per line. Relative paths start at the workspace root. ~ works.
+shared/
+# ~/GitHub/team-docs
+# ~/Google Drive/Team

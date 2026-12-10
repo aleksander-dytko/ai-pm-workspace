@@ -1,232 +1,146 @@
 # AI PM Workspace
 
-A structured, Claude-Code-ready workspace for product managers, designers, and other PM-adjacent roles. Your notes become the persistent memory; Claude Code becomes the executor.
+A workspace that runs your product management week on 3 loops: the meeting loop, the day loop and the week loop. Your notes are the memory, your AI tool does the legwork, and a guardrail keeps private names out of anything you share.
 
-This is a **template**. Clone it, run `/personalize --quick` (three minutes), and you have a working AI workspace.
+It works in **Claude Code, Grok CLI and Antigravity**. Every tool reads the same `AGENTS.md` and the same skills.
 
-> **v2 is live** (see [CHANGELOG.md](CHANGELOG.md)). Tasks now live in-repo at `Dashboard/tasks.md` - no external task manager required. The old Todoist-coupled v1 is available on the `v1` tag if you need it.
+> **v3 is live** (see [CHANGELOG.md](CHANGELOG.md)): the 3 loops, a guardrail for all three tools, `AGENTS.md` instead of `CLAUDE.md`, an installer for folders you already have, and a new practice company. Upgrading from v2? See [Migrating from v2](#migrating-from-v2).
 
-> **Background reading**:
-> - [Your AI Has No Memory. Mine Does.](https://productpeak.substack.com/p/your-ai-has-no-memory-mine-does) - the architecture that inspired this template.
-> - [The Four Claude Code Building Blocks](https://productpeak.substack.com/p/the-four-claude-code-building-blocks) - CLAUDE.md, MCP, skills, agents.
-> - [Claude Has 5 Memory Layers](https://productpeak.substack.com/p/claude-has-5-memory-layers-most-people) - how Claude Code actually remembers you.
+## The 3 loops
 
-## Get started in 5 minutes
+| Loop | Skills | What it saves you |
+|---|---|---|
+| **Meeting loop** | `/prep-meeting` -> `/meeting` -> `/follow-ups` | Walking in without a goal, action items nobody owned, promises you forgot by Friday. |
+| **Day loop** | `/today` | Ten "priorities" a day. It closes yesterday, counts the hours left from now and picks at most 3. |
+| **Week loop** | `/health`, `/weekly-plan`, `/red-team` | Unlinked notes, overplanned weeks, and plans that die on an assumption nobody tested. |
 
-Three steps. Two of them are skills.
+One skill saves minutes. The loops save the week: the prep brief reads the last meeting note, the meeting note decides what `/follow-ups` checks, and Friday's checks feed Monday's plan.
 
-**1. Clone the template.** Pick the path that matches how you work:
-- **No terminal**: click the green **"Use this template"** button above, then clone with [GitHub Desktop](https://desktop.github.com/).
-- **Minimal terminal**: open Claude Code in any empty folder and ask it: *"Clone the template at https://github.com/aleksander-dytko/ai-pm-workspace into a new repo called my-pm-workspace on my GitHub account, then clone it locally."*
-- **Full terminal**: `gh repo create my-pm-workspace --private --template aleksander-dytko/ai-pm-workspace && gh repo clone my-pm-workspace && cd my-pm-workspace`
+**The guardrail** sits under all three. Put anything meant for other people in `shared/`. If it contains a name from your private blocklist, the write is blocked before it happens.
 
-Full instructions with screenshots and gotchas: [Quick start](#quick-start) below and [setup/SETUP-GUIDE.md](setup/SETUP-GUIDE.md).
+## Get started in 10 minutes
 
-**2. Run `/personalize --quick`** (3 minutes).
+### 1. Get the workspace (pick one)
 
-Open Claude Code in the cloned folder and type `/personalize --quick`. It asks three multiple-choice questions and one free-text question ("your name, your company in one sentence, your focus area"). Fills your identity into `CLAUDE.md`, trims the workspace to your role and audiences. You're ready to work.
+**New workspace** (recommended):
+- **No terminal**: click **Use this template** at the top of this page, create a private repo, and clone it with [GitHub Desktop](https://desktop.github.com/).
+- **Terminal**:
+  ```bash
+  gh repo create my-pm-workspace --private --template aleksander-dytko/ai-pm-workspace
+  gh repo clone my-pm-workspace && cd my-pm-workspace
+  ```
 
-**3. Run `/guide`** (eight modules, one per sitting).
+**Add it to a folder you already have** (an Obsidian vault, a notes repo):
+```bash
+git clone https://github.com/aleksander-dytko/ai-pm-workspace /tmp/ai-pm-workspace
+/tmp/ai-pm-workspace/scripts/install.sh ~/path/to/your/folder --with-samples
+```
+The installer never overwrites your files. It lists what it added and what it skipped. Try `--dry-run` first.
 
-`/guide` is an interactive learning path that walks you through every shipped skill using sample data that's already in the repo. No scrambling for a real meeting or a real decision to practice on. Role-adaptive so it reframes examples for designers, analysts, and engineers too.
+### 2. Open it in your AI tool
 
-After that, try the skills on real work. When you want more context on board, run `/personalize --deep` (10 min) to add MCP detection, active initiatives, and people profiles.
+| Tool | Start it | Note |
+|---|---|---|
+| Claude Code | `claude` in the folder, or open the folder in the desktop app | Skills load from `.claude/skills` (a link to `.agents/skills`). |
+| Grok CLI | `grok` in the folder | Accept **trust this folder**, or skills and the guardrail hook stay off. |
+| Antigravity | open the folder, or `agy` in it | Skills load from `.agents/skills`, the hook from `.agents/hooks.json`. |
 
-## What you get
+If a slash command doesn't appear, say it in words: "run the meeting skill".
 
-- **12 ready-to-use skills** covering daily PM work, craft artifacts, onboarding, and feedback (see [the full list](#the-skills) below).
-- **A structured vault**: journals, meeting notes, decisions, dashboards, initiatives, epics, research.
-- **CLAUDE.md** pre-configured with quality standards, interaction rules, and a skill dispatch table.
-- **In-repo task management** via `Dashboard/tasks.md` - no Todoist or external tool required.
-- **An interactive `/guide`** that walks new users through all the shipped skills in eight modules, using sample data bundled with the template.
-- **Templates + personas + samples** ready to use: epic template, initiative template, three generic personas, six sample data files.
+### 3. Run `/personalize` (3 minutes)
 
-## How it fits together
+Three questions about your role, company and focus. It fills `AGENTS.md` and writes your guardrail blocklist (`.guardrail/blocklist.txt`, never committed).
+
+### 4. Run `/guide` (8 short modules)
+
+A hands-on tour of the loops on **ShiftSwap**, a made-up startup in `samples/shiftswap/`. You process its kickoff meeting, find what slipped from earlier meetings, prep the next one, plan a day, watch the guardrail block a leak and red-team the plan. Each module builds on the files the last one made.
+
+Requirements: one of the three tools with a paid plan that includes it, Git, and Python 3 for the guardrail and `/health` (preinstalled on macOS and most Linux).
+
+## What's inside
 
 ```
-+-------------------+    +---------------------+    +-------------------+
-|                   |    |                     |    |                   |
-|   YOUR VAULT      |<-->|    CLAUDE CODE      |<-->|   MCP BRIDGES     |
-|   (persistent     |    |    (executor)       |    |   (optional)      |
-|    memory)        |    |                     |    |                   |
-|                   |    |   Skill categories: |    |   - GitHub        |
-|  - Daily journal  |    |    * Core daily     |    |   - Your docs     |
-|  - Meeting notes  |    |    * Craft          |    |   - [Your tools]  |
-|  - Decisions      |    |    * Onboarding     |    |                   |
-|  - Epics          |    |    * Feedback       |    |                   |
-|  - Research       |    |                     |    |                   |
-|  - Dashboard/     |    |                     |    |                   |
-|    tasks.md       |    |                     |    |                   |
-+-------------------+    +---------------------+    +-------------------+
-        ^                         |
-        |       writes back       |
-        +-------------------------+
+AGENTS.md              Instructions every tool reads: who you are, conventions, rules
+.agents/skills/        16 skills (Claude Code sees them through .claude/skills)
+.claude/settings.json  Guardrail hook for Claude Code and Grok
+.agents/hooks.json     Guardrail hook for Antigravity
+.guardrail/            Your blocklist (gitignored) and the list of shared places
+scripts/               guardrail.py, health.py, install.sh
+Dashboard/             tasks.md, Weekly P-Tasks.md, people-profiles.md
+Meetings/ journals/ Loose Notes/ Initiatives/ epics/ research/
+shared/                Anything meant to leave the workspace
+samples/shiftswap/     Practice company: transcript, earlier meetings, profiles, a plan
+templates/             Daily note, meeting note, epic, initiative, loose note
 ```
 
-- **Your vault** accumulates knowledge in Markdown. Everything searchable, versionable, yours.
-- **Claude Code** reads your vault and runs skills. Skills are repeatable workflows encoded as Markdown files.
-- **MCP bridges** (optional) connect Claude Code to external tools like GitHub.
+Everything is plain Markdown. Open the folder in [Obsidian](https://obsidian.md/) if you want links and a graph view.
 
 ## The skills
 
-### Core daily (5)
+### Meeting loop
 
 | Skill | What it does |
-|-------|--------------|
-| `/today [morning\|evening]` | Morning focus planning or evening close-out. Morning fills journal and picks max 3 focus items; evening logs what got done and prepares tomorrow. |
-| `/meeting` | Turns raw meeting notes into a structured note with decisions, action items, and follow-up tasks for `Dashboard/tasks.md`. |
-| `/decision [topic]` | Gathers context, drafts 2-3 options with trade-offs, creates a decision note, drafts a communication. |
-| `/communicate [topic + audience + channel]` | Drafts Slack, email, or async doc matched to the audience. Uses context from recent meetings and decisions. |
-| `/weekly-plan` | Weekly P-Tasks planning with an overplanning challenge and triage of `Dashboard/tasks.md`. |
+|---|---|
+| `/prep-meeting [title \| next]` | Asks what you want out of the meeting, then builds a 30-line brief around it: how to land it with each person, what's open from last time, 2-3 questions to ask. Read-only. |
+| `/meeting [file \| paste]` | Transcript first, AI summary second. Writes the note and sorts every action item into yours, someone else's or unowned, each with a timestamped quote. Only yours become tasks, after you confirm. |
+| `/follow-ups [days]` | Checks your action items from recent meetings against `Dashboard/tasks.md`: done, in progress or missing. Read-only. |
 
-### Craft (4)
+### Day loop
 
 | Skill | What it does |
-|-------|--------------|
-| `/create-epic [idea]` | Turns a raw idea into a structured epic draft using `templates/epic-template.md`. Sets stage to Explore. |
-| `/user-journey [flow]` | Persona-grounded journey map using `research/personas/`. Lands in `research/journeys/`. |
-| `/competitive-research [topic]` | Produces a sourced competitive matrix. Every observation cites a source or is marked inferred. |
-| `/opportunity-solution-tree [outcome]` | Teresa Torres discovery framework. Ported from [phuryn/pm-skills](https://github.com/phuryn/pm-skills) under MIT; see the skill's `ATTRIBUTION.md`. |
+|---|---|
+| `/today [morning \| evening]` | Morning closes yesterday from evidence, counts the focus hours left from now and picks at most 3 focus items (2 on a low-energy day). Evening close-out is optional. |
 
-### Onboarding (2)
+### Week loop
 
 | Skill | What it does |
-|-------|--------------|
-| `/personalize [quick\|deep]` | Quick (3 min) or deep (10 min) setup. Quick fills identity; deep adds MCP detection, initiatives, and people profiles. |
-| `/guide [module\|next\|reset]` | Interactive 8-module learning path through all the shipped skills. Role-adaptive. Uses sample data in `samples/`. |
+|---|---|
+| `/health [quick]` | Friday check: unlinked notes, action items that never became tasks, empty journals, priority drift. Reply `fix 1,2` to apply fixes. |
+| `/weekly-plan [light]` | Reviews last week, runs the follow-up check, triages `Dashboard/tasks.md`, plans 3-5 priorities and challenges you when you plan too much. `light` for short weeks. |
+| `/red-team [file]` | Finds the 3-7 assumptions a plan can't survive without. Each gets the observable way it fails and a test you can run this week. |
 
-### Feedback (1)
+### Craft
 
 | Skill | What it does |
-|-------|--------------|
-| `/report [description]` | Files a bug / confusion / feature request / feedback as a GitHub issue on this template repo. Uses GitHub MCP if available; falls back to a pre-filled issue URL. |
+|---|---|
+| `/decision [topic]` | Options with trade-offs, a decision note, follow-up tasks. |
+| `/communicate [topic + audience + channel]` | A Slack, email or async draft with the tone matched to the audience. |
+| `/create-epic [idea]` | A raw idea into a structured epic draft. |
+| `/user-journey [flow]` | A persona-grounded journey map. |
+| `/competitive-research [topic]` | A competitive matrix where every observation cites a source. |
+| `/opportunity-solution-tree [outcome]` | Teresa Torres' discovery framework, ported from [phuryn/pm-skills](https://github.com/phuryn/pm-skills) under MIT. |
 
-## Quick start
+### Onboarding and feedback
 
-### Prerequisites
+| Skill | What it does |
+|---|---|
+| `/personalize [quick \| deep]` | Quick fills your identity and blocklist; deep adds integrations, initiatives and people profiles. |
+| `/guide [module \| next \| reset]` | The 8-module tour on ShiftSwap. |
+| `/report [description]` | Files a bug or idea as an issue on this repo. |
 
-- A Claude Pro ($20/mo), Max, or Teams subscription. The free plan does not include Claude Code.
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed. See [setup/SETUP-GUIDE.md](setup/SETUP-GUIDE.md) for three install paths.
-- A GitHub account.
-- (Optional) [Obsidian](https://obsidian.md/) if you want the vault UX.
+## The guardrail
 
-### Clone the template (three paths)
+Private content leaks in boring ways: an agent copies a meeting note into a team doc, or a "quick update" for Slack still has a customer's name in it. The guardrail checks at the moment of the write.
 
-Pick the path that matches how you work.
+- **What's private**: any term in `.guardrail/blocklist.txt` (your company, products, customers, colleagues; one per line, gitignored) and any note with `visibility: private` in its frontmatter.
+- **What's shared**: `shared/` plus any path you add to `.guardrail/shared-paths.txt`, such as a team repo or a synced drive folder.
+- **Where it runs**:
+  - Claude Code and Grok: the `PreToolUse` hook in `.claude/settings.json`.
+  - Antigravity: `.agents/hooks.json`.
+  - Any tool, or none: `python3 scripts/guardrail.py check`.
+  - A shared git repo: `python3 scripts/guardrail.py install-git-hook ~/path/to/team-repo` adds a pre-commit check, so a leak fails at commit time whoever wrote it.
 
-#### Path 1: GitHub UI + GitHub Desktop (no terminal required)
+It is a seatbelt, not a vault: it only knows the terms you give it. Keep the blocklist current.
 
-Best for: designers, PMs, anyone who doesn't live in a terminal.
+## Integrations (optional)
 
-1. Click the green **"Use this template"** button at the top right of this repo page.
-2. Choose **"Create a new repository"**. Name it (e.g., `my-pm-workspace`), make it private, create.
-3. Open [GitHub Desktop](https://desktop.github.com/). `File > Clone repository > [your new repo]`.
-4. Pick a local folder, click **Clone**.
-5. Open Claude Code in that folder. Run `/personalize`. Done.
+Skills look for tools by what they do, not by name. With a calendar connector, `/today` and `/prep-meeting` read your events; with a meeting recorder, `/meeting` lists recordings that have no note yet; with GitHub, `/decision` and `/create-epic` read issues. Without them, the skill asks you to paste and says so. Setup notes: [setup/SETUP-GUIDE.md](setup/SETUP-GUIDE.md).
 
-If you get stuck on the GitHub side of this, Hannah Stulberg's [Tool School: GitHub 101](https://hannahstulberg.substack.com/p/tool-school-github-101) is a great primer for non-developers, and [setup/SETUP-GUIDE.md](setup/SETUP-GUIDE.md) has platform-specific install commands.
+Tasks stay in `Dashboard/tasks.md` by default. Optional Todoist sync: [docs/todoist-sync.md](docs/todoist-sync.md).
 
-#### Path 2: Ask Claude Code to do it (minimal terminal)
+## Claude Code mods (optional, Claude Code only)
 
-Best for: PMs who have Claude Code installed but aren't fluent with `git`.
-
-Open Claude Code in any empty folder and paste:
-
-```
-Clone the template at https://github.com/aleksander-dytko/ai-pm-workspace
-into a new repo called my-pm-workspace on my GitHub account,
-then clone that new repo locally and open it.
-```
-
-Claude will use the GitHub CLI to create the repo and clone it. If you don't have `gh` installed, Claude will guide you through installing it.
-
-Then run `/personalize`.
-
-#### Path 3: Git CLI (classic)
-
-Best for: developers.
-
-```bash
-gh repo create my-pm-workspace --private --template aleksander-dytko/ai-pm-workspace
-gh repo clone my-pm-workspace
-cd my-pm-workspace
-claude   # run Claude Code
-```
-
-Then run `/personalize`.
-
-### What `/personalize` does
-
-- **Quick** (default, 3 min): asks your name, role, focus area, and team. Fills `CLAUDE.md` identity. Ships working skills immediately.
-- **Deep** (10 min): everything above, plus MCP detection, initiative setup, and people profiles. Run `/personalize --deep` when you want more context.
-
-## Going deeper
-
-Once `/personalize --quick` is done, you have two paths.
-
-**Try the skills one by one:**
-
-1. `/today` - morning planning or evening close-out.
-2. `/meeting` - process a raw meeting note into a structured one.
-3. `/decision` - document a product decision with full context.
-4. `/communicate` - draft a Slack, email, or async update.
-5. `/weekly-plan` - Sunday/Monday planning with an overplanning challenge.
-
-**Or run the interactive guide:**
-
-```
-/guide
-```
-
-Eight modules, role-adaptive, using sample data shipped with the template. Covers all shipped skills plus how to extend your workspace with external skills. Good to do over a week, one module per day.
-
-When you want more, `/personalize --deep` adds MCP integration, initiatives, and people profiles.
-
-## How CLAUDE.md works
-
-[`CLAUDE.md`](CLAUDE.md) is the single most important file in this setup. Claude Code reads it at the start of every session, so it always knows:
-
-- Your identity (role, company, focus area)
-- How your vault is organized (folders, naming conventions)
-- Quality standards for notes, decisions, and communications
-- Interaction rules (never-write-tasks-without-confirming, no em-dashes, etc.)
-- Which skills exist and when to use them
-
-The more context you put into `CLAUDE.md`, the less you need to explain in each conversation. Deep dive: [Claude Has 5 Memory Layers](https://productpeak.substack.com/p/claude-has-5-memory-layers-most-people).
-
-## Extending the workspace
-
-### Build your own skills
-
-Skills are Markdown files in `.claude/skills/[name]/SKILL.md`. Each has:
-
-1. **Frontmatter**: `name` and `description` (how Claude discovers the skill).
-2. **Workflow**: step-by-step instructions.
-3. **Output format**: what the result should look like.
-
-Ideas to build yourself:
-
-- `/retro` - sprint or quarterly retrospective from journals and meeting notes.
-- `/standup` - daily standup summary from journal + today's plan.
-- `/health` - vault health audit (unlinked notes, stale tasks, orphaned decisions).
-
-Module 8 of `/guide` walks you through how to write your own or adopt one from the internet.
-
-### Port skills from elsewhere
-
-There's a growing open-source library of PM skills you can borrow.
-
-- [phuryn/pm-skills](https://github.com/phuryn/pm-skills) - 60+ MIT-licensed skills covering discovery, strategy, GTM, analytics, and more. One of these (`opportunity-solution-tree`) already ships with this template as a worked attribution example.
-
-To add another phuryn skill to your workspace, copy its folder into `.claude/skills/`, keep the attribution header, restart Claude Code.
-
-### Optional: sync tasks to Todoist
-
-This template keeps tasks in-repo (`Dashboard/tasks.md`) so you can start without any external tool. If you want Todoist sync later, see [docs/todoist-sync.md](docs/todoist-sync.md).
-
-## Mods
-
-Optional Claude Code mods that put your plan where you work: a closing-time band, follow-up chips and a weekly focus pane. Install the ones you want:
+Three plugins that put your plan where you work: a closing-time band, follow-up chips and a weekly focus pane.
 
 ```
 /plugin marketplace add aleksander-dytko/ai-pm-workspace
@@ -236,25 +150,32 @@ Optional Claude Code mods that put your plan where you work: a closing-time band
 /reload-plugins
 ```
 
-Settings and details: [`mods/README.md`](mods/README.md). Mods run with your permissions - read the code before installing.
+Details: [mods/README.md](mods/README.md). Mods run with your permissions, so read the code before installing.
 
-## Philosophy
+## Write your own skills
 
-Three principles:
+A skill is a folder in `.agents/skills/<name>/` with a `SKILL.md`: frontmatter (`name`, `description`) and the workflow. Write the description as a router: what it does, when to use it, and "Not for X (use /y)". Rule of thumb: when you've done the same thing three times, it's a skill. Module 8 of `/guide` walks you through it.
 
-1. **Context over prompts**: when AI has deep context, the prompt barely matters. A simple "What should we do about X?" becomes a rich interaction because Claude already knows what X is.
-2. **Skills over conversations**: repeatable workflows shouldn't require re-explaining every time. Skills encode your process once and execute it consistently.
-3. **Your vault, your memory**: everything accumulates in Markdown files you own. No vendor lock-in, no cloud dependency for your knowledge.
+## Migrating from v2
 
-## Migrating from v1
+1. `git mv CLAUDE.md AGENTS.md` (keep your filled-in identity), then copy the new sections from this repo's `AGENTS.md`: "The 3 loops", "How skills work in any tool", "Privacy rules".
+2. Move your skills: `git mv .claude/skills .agents/skills && ln -s ../.agents/skills .claude/skills`. Same for `.claude/memory` to `.agents/memory`.
+3. Run `scripts/install.sh` from a fresh clone of this repo into your workspace. It adds the new skills, scripts, hooks and `.guardrail/` and skips everything you already have.
+4. If you kept your own `.claude/settings.json`, add the `PreToolUse` guardrail hook from this repo's copy.
 
-If you cloned v1 (Todoist-coupled) and want to upgrade: see the migration notes in [CHANGELOG.md](CHANGELOG.md). Short version: tasks now live in `Dashboard/tasks.md` instead of Todoist, and four skills (`/end-of-day`, `/process-inbox`, `/slack-thread`, and parts of `/personalize`) were either merged or removed. Your notes and journals are unchanged.
+The v2 layout is on the `v2` tag.
+
+On Windows, Git may check out `.claude/skills` as a plain file instead of a link. Delete it and copy `.agents/skills` to `.claude/skills`, or run `scripts/install.sh` from Git Bash, which copies when it can't link.
+
+## Background reading
+
+- [Your AI Has No Memory. Mine Does.](https://productpeak.substack.com/p/your-ai-has-no-memory-mine-does) - the architecture behind this template.
+- [The Four Claude Code Building Blocks](https://productpeak.substack.com/p/the-four-claude-code-building-blocks) - instructions, MCP, skills, agents.
+- [Claude Has 5 Memory Layers](https://productpeak.substack.com/p/claude-has-5-memory-layers-most-people) - how the tool remembers you.
 
 ## Contributing
 
-This is an open template. If you build skills, patterns, or integrations that others could use, PRs are welcome.
-
-Bugs, questions, or "I got stuck here" feedback: open an issue or run `/report` from within your workspace.
+PRs with skills, patterns or integrations others could use are welcome. Stuck somewhere? Open an issue or run `/report` from your workspace.
 
 ## License
 

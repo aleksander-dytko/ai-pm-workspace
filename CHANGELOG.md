@@ -1,5 +1,35 @@
 # Changelog
 
+## v3.0 - The 3 loops (2027-02-02)
+
+The workspace now runs on three loops and works in Claude Code, Grok CLI and Antigravity.
+
+**Breaking changes**
+- `CLAUDE.md` is now `AGENTS.md`, the standard all three tools read.
+- Skills moved to `.agents/skills/`. `.claude/skills` is a link to it, so Claude Code still finds them. Skill state moved from `.claude/memory/` to `.agents/memory/`.
+- Migration steps are in the README. The v2 layout is on the `v2` tag.
+
+**New skills**
+- `/prep-meeting` - asks what you want out of a meeting and builds a short brief around that goal. Read-only.
+- `/follow-ups` - checks your action items from recent meetings against `Dashboard/tasks.md`. Read-only.
+- `/health` - Friday workspace audit with `fix 1,2` repairs, backed by `scripts/health.py`.
+- `/red-team` - 3-7 kill-assumptions, each with an observable failure and a test for this week.
+
+**Reworked skills**
+- `/meeting` is transcript-first: every action item carries a timestamped quote and lands in one of three buckets (yours, someone else's, unowned). Others' items are plain bullets under a new "Tasks for Others" section, so `/follow-ups` never mistakes them for yours.
+- `/today` closes yesterday in the morning when the evening close-out was skipped, and counts capacity from the current time.
+- `/weekly-plan` gets a `light` mode, a read-only pre-check and the follow-up check.
+- `/guide` is rebuilt around the loops on ShiftSwap, a made-up startup in `samples/shiftswap/`. Each module builds on the last one's files; Module 5 shows the guardrail blocking a leak.
+- `/personalize` writes your guardrail blocklist.
+- All skills are tool-agnostic: no tool-specific tool names, plain-text replies for anything with context.
+
+**Guardrail**
+- `scripts/guardrail.py` blocks private content (terms in `.guardrail/blocklist.txt`, or `visibility: private` notes) from being written to `shared/` or any path in `.guardrail/shared-paths.txt`.
+- Hooks for Claude Code and Grok (`.claude/settings.json`) and Antigravity (`.agents/hooks.json`), a manual `check` mode, and `install-git-hook` for shared repos.
+
+**Install**
+- `scripts/install.sh <folder>` adds the kit to a folder you already have, never overwrites a file, and supports `--dry-run` and `--with-samples`.
+
 ## v2.3 - Claude Code mods (2026-11-25)
 
 Three optional mods - plugins that change how Claude Code looks and behaves - installable from this repo as a plugin marketplace.

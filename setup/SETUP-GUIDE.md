@@ -6,15 +6,20 @@ The detailed version of the Quick Start in the [README](../README.md). If anythi
 
 Before you start, make sure you have:
 
-- [ ] A Claude Pro ($20/month), Max, or Teams subscription. The free plan does **not** include Claude Code.
+- [ ] One AI tool that can read and write files in a folder: **Claude Code** (Claude Pro, Max or Team plan), **Grok CLI** or **Antigravity**. The workspace works the same in all three.
+- [ ] Python 3 for the guardrail and `/health` (preinstalled on macOS and most Linux; on Windows install it from [python.org](https://www.python.org/downloads/)).
 - [ ] A GitHub account.
 - [ ] (Optional) [Obsidian](https://obsidian.md/) if you want the vault to render as a proper knowledge base.
 
-You do **not** need to know Git or have any terminal experience to get started - Path 1 below is fully UI-based once Claude Code is installed.
+You do **not** need to know Git or have any terminal experience to get started - Path 1 below is fully UI-based once your AI tool is installed.
 
-## Step 1: Install Claude Code
+## Step 1: Install your AI tool
 
-Three install paths. Pick the one that matches how you work.
+Pick one. You can switch later; the workspace doesn't change.
+
+- **Grok CLI**: follow xAI's [getting started guide](https://docs.x.ai/build/overview). Start it with `grok` in the workspace folder and accept **trust this folder** (otherwise project skills and hooks stay off).
+- **Antigravity**: follow Google's [install guide](https://antigravity.google/docs/cli/install). Start it with `agy` in the folder, or open the folder in the Antigravity app.
+- **Claude Code**: three install paths below.
 
 ### Option A: VS Code extension (easiest for first-time users)
 
@@ -107,11 +112,11 @@ See the [README](../README.md#clone-the-template-three-paths) for the three clon
 
 ## Step 4: Run `/personalize`
 
-1. Open your cloned repo folder in Claude Code (VS Code extension, terminal `claude`, or Claude Desktop).
+1. Open your cloned repo folder in your AI tool (Claude Code, Grok CLI or Antigravity).
 2. Type: `/personalize`
 3. Follow the prompts. Three minutes.
 
-The skill updates `CLAUDE.md` with your identity. You're now ready to use the other skills.
+The skill updates `AGENTS.md` with your identity and writes your guardrail blocklist. You're now ready to use the other skills.
 
 ## Step 5: Try your first skill
 
@@ -125,7 +130,7 @@ Claude will ask which file to process, then produce a structured meeting note wi
 
 ## Configure MCP servers (optional)
 
-MCP (Model Context Protocol) servers let Claude Code connect to external tools. The template works without any MCPs; these are enhancements.
+MCP (Model Context Protocol) servers let your AI tool connect to external tools. The template works without any MCPs; these are enhancements.
 
 ### GitHub MCP (recommended for epic work)
 
@@ -147,13 +152,13 @@ Browse available MCPs at [mcp.so](https://mcp.so) or the [official MCP servers d
 
 Common additions: Notion, Linear, Jira, Confluence, company-specific docs APIs.
 
-Run `/personalize --deep` to detect connected MCPs and wire them into `CLAUDE.md`.
+Run `/personalize --deep` to detect connected MCPs and wire them into `AGENTS.md`.
 
 ## Troubleshooting
 
-### "Claude Code can't find my files"
+### "My AI tool can't find my files"
 
-Make sure you're running Claude Code from the vault root directory, not from a parent folder. Check that file paths in `CLAUDE.md` match your actual folder structure.
+Make sure you start your AI tool from the workspace root directory, not from a parent folder. Check that file paths in `AGENTS.md` match your actual folder structure.
 
 ### "`gh auth status` says I'm not logged in"
 
@@ -174,7 +179,7 @@ claude mcp add [name] --transport streamable-http --url [url]
 
 ### "Skills not showing up when I type `/`"
 
-Skills must be in `.claude/skills/[name]/SKILL.md`. The `SKILL.md` file needs valid frontmatter with `name` and `description`. Restart Claude Code after adding or editing skills.
+Skills live in `.agents/skills/[name]/SKILL.md` (Claude Code reads them through the `.claude/skills` link). The `SKILL.md` file needs valid frontmatter with `name` and `description`. Restart your AI tool after adding or editing skills. In Grok, skills only load in a trusted folder. On Windows, if `.claude/skills` is a plain text file, replace it with a copy of `.agents/skills`.
 
 ### "I got stuck at step X"
 
@@ -195,7 +200,7 @@ Open an issue on this repo, or run `/report` from within your workspace - the sk
 ```
 
 - **Vault** = your persistent knowledge base (Markdown files).
-- **Claude Code** = the executor that reads your vault and acts on it.
+- **Your AI tool** (Claude Code, Grok CLI or Antigravity) = the executor that reads your workspace and acts on it.
 - **MCP** = optional bridges to external tools (GitHub, etc.).
 
-See [CLAUDE.md](../CLAUDE.md) for the full operating manual Claude Code reads at each session.
+See [AGENTS.md](../AGENTS.md) for the full operating manual your AI tool reads at each session.
