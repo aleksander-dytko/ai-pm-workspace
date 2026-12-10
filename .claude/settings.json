@@ -39,7 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/guardrail.py\" hook"
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/scripts/guardrail.py\" hook"
           }
         ]
       }
