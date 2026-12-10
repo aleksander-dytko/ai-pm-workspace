@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.0 - The 3 loops (2027-02-02)
+## v3.0 - The 3 loops (2026-12-10)
 
 The workspace now runs on three loops and works in Claude Code, Grok CLI and Antigravity.
 
