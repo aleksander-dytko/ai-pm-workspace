@@ -30,6 +30,7 @@ Three ways to run it (standard library only, Python 3.8+):
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -139,6 +140,31 @@ def split_args(data):
     return targets, "\n".join(texts), commands
 
 
+
+def write_targets(command):
+    """Paths a shell command writes to: redirect targets, tee args, cp/mv/rsync destinations."""
+    targets = []
+    for part in re.split(r"&&|\|\||;|\n", command):
+        part = re.sub(r"\d*>&\d+", " ", part)  # 2>&1 and similar
+        for m in re.finditer(r"\d*>>?\s*(\S+)", part):
+            targets.append(m.group(1))
+        for seg in part.split("|"):
+            try:
+                words = shlex.split(seg)
+            except ValueError:
+                words = seg.split()
+            if not words:
+                continue
+            words = [w for w in words if not re.match(r"\d*>", w)]
+            cmd = os.path.basename(words[0]) if words else ""
+            args = [w for w in words[1:] if not w.startswith("-")]
+            if cmd == "tee":
+                targets.extend(args)
+            elif cmd in ("cp", "mv", "rsync") and args:
+                targets.append(args[-1])
+    return [t.strip("'\"") for t in targets if t.strip("'\"") not in ("/dev/null", "/dev/stderr", "/dev/stdout")]
+
+
 def decide(tool, data):
     """Return a block message, or None to allow."""
     targets, text, commands = split_args(data)
@@ -148,10 +174,9 @@ def decide(tool, data):
             if reasons:
                 return f"{tool} to shared path {target} - " + "; ".join(reasons)
     for command in commands:
-        rel = [str(s) for s in shared_paths()] + [os.path.relpath(s, Path.cwd()) for s in shared_paths()]
-        # Only commands that write can leak; read-only ones (cat, ls, grep) are never blocked.
-        writes = re.search(r">|\btee\b|\bcp\b|\bmv\b|\brsync\b|\bcat\b.*<<", command)
-        if not (writes and any(r in command for r in rel)):
+        # Only commands that write INTO a shared path can leak. Read-only commands
+        # (cat, ls, grep), redirects to /dev/null and writes elsewhere are never blocked.
+        if not any(is_shared(t) for t in write_targets(command)):
             continue
         sources = private_sources_in(command)
         if sources:
