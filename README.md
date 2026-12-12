@@ -20,6 +20,8 @@ One skill saves minutes. The loops save the week: the prep brief reads the last 
 
 ## Get started in 10 minutes
 
+https://github.com/user-attachments/assets/9d7ceda5-142b-441b-bea7-9022fd2cfd05
+
 ### 1. Get the workspace (pick one)
 
 **New workspace** (recommended):
